@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/neutral-agent-playbook/practice.schema.json",
+  "title": "Neutral Agent Practice",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "priority",
+    "intent",
+    "neutral_rule",
+    "verification"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "Excluded"]
+    },
+    "intent": {
+      "type": "string"
+    },
+    "user_fit": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "embedded",
+          "automation",
+          "intranet",
+          "offline",
+          "limited_tokens",
+          "traceability",
+          "security",
+          "general"
+        ]
+      }
+    },
+    "neutral_rule": {
+      "type": "string"
+    },
+    "adoption_cost": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "risk": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  },
+  "additionalProperties": false
+}

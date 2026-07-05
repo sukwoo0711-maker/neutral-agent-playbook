@@ -1,0 +1,47 @@
+[
+  {
+    "id": "PRACTICE-001",
+    "name": "Local-first context packs",
+    "priority": "P0",
+    "intent": "Reduce sensitive data exposure and token use.",
+    "user_fit": ["embedded", "automation", "intranet", "offline", "limited_tokens", "security"],
+    "neutral_rule": "Package only the files, logs, commands, constraints, and requirements needed for one task.",
+    "adoption_cost": "low",
+    "risk": "Missing context can produce wrong recommendations.",
+    "verification": "Task brief lists included context and excluded sensitive material.",
+    "sources": [
+      "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "https://developers.openai.com/codex/prompting"
+    ]
+  },
+  {
+    "id": "PRACTICE-002",
+    "name": "AI output verification gate",
+    "priority": "P0",
+    "intent": "Prevent plausible but unverified work from being accepted.",
+    "user_fit": ["embedded", "traceability", "security"],
+    "neutral_rule": "Require build, test, static analysis, review, trace row, or explicit verification gap before completion.",
+    "adoption_cost": "low",
+    "risk": "Projects without test automation may fall back to manual review.",
+    "verification": "Final report includes evidence or states what could not be verified.",
+    "sources": [
+      "https://code.claude.com/docs/en/best-practices",
+      "https://github.blog/ai-and-ml/github-copilot/wrap-up-your-backlog-with-github-copilot-coding-agent/"
+    ]
+  },
+  {
+    "id": "PRACTICE-003",
+    "name": "Lethal trifecta separation",
+    "priority": "P0",
+    "intent": "Reduce prompt-injection and data-exfiltration risk.",
+    "user_fit": ["intranet", "offline", "security"],
+    "neutral_rule": "Do not combine private data, untrusted content, and external communication in one agent context.",
+    "adoption_cost": "medium",
+    "risk": "May require role splitting and extra human approvals.",
+    "verification": "Security review confirms the three capabilities are separated or absent.",
+    "sources": [
+      "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+      "https://arxiv.org/html/2506.08837v2"
+    ]
+  }
+]

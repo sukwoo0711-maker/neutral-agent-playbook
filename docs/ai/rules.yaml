@@ -1,0 +1,81 @@
+rules:
+  - id: R-001
+    level: MUST
+    scope: "**/*"
+    rule: "Before work, classify the data and state where the task may be executed."
+    verify: "The task brief includes data_class and allowed_execution."
+  - id: R-002
+    level: MUST
+    scope: "**/*"
+    rule: "Read relevant project files, docs, and commands before editing."
+    verify: "Implementation notes list inspected files or commands."
+  - id: R-003
+    level: MUST
+    scope: "**/*"
+    rule: "List assumptions, known unknowns, and likely unknown unknowns before implementation."
+    verify: "Task notes include assumptions and unknowns."
+  - id: R-004
+    level: SHOULD
+    scope: "**/*"
+    rule: "Split large tasks into atomic reviewable units."
+    verify: "Each task has one goal and one verification path."
+  - id: R-005
+    level: MUST_NOT
+    scope: "**/*"
+    rule: "Do not place secrets, internal logs, credentials, customer data, or private source in public docs."
+    verify: "Secret scan or manual review result is recorded."
+  - id: R-006
+    level: MUST
+    scope: "embedded/**"
+    rule: "Declare hardware, compiler, runtime, timing, and memory constraints for firmware tasks."
+    verify: "Task brief includes hardware/runtime context or says not applicable."
+  - id: R-007
+    level: MUST
+    scope: "**/*"
+    rule: "Attach evidence for completion claims."
+    verify: "Final report includes commands, logs, tests, review results, or explicit gaps."
+  - id: R-008
+    level: MUST_NOT
+    scope: "**/*"
+    rule: "Do not let an agent approve, merge, deploy, delete, or modify protected resources on its own."
+    verify: "Risky action record includes human approval or confirms no such action occurred."
+  - id: R-009
+    level: SHOULD
+    scope: "**/*"
+    rule: "Record deviations from the original plan and why they happened."
+    verify: "Implementation notes include a deviations section."
+  - id: R-010
+    level: MUST
+    scope: "verification/**"
+    rule: "Multi-agent review records must include role, input scope, findings, decision, evidence, and residual risk."
+    verify: "Review record contains all required fields."
+  - id: R-011
+    level: SHOULD
+    scope: "**/*"
+    rule: "Use a deterministic workflow instead of an autonomous agent loop when the steps are already known."
+    verify: "Task notes explain why workflow or agent loop was chosen."
+  - id: R-012
+    level: MUST
+    scope: "**/*"
+    rule: "Do not combine private data, untrusted content, and external communication in one agent context."
+    verify: "Security review confirms the three-part risk is separated or absent."
+  - id: R-013
+    level: SHOULD
+    scope: "**/*"
+    rule: "Use just-in-time context loading instead of preloading large documents or logs."
+    verify: "Task notes cite search queries, file paths, excerpts, or summaries rather than bulk dumps."
+  - id: R-014
+    level: MUST
+    scope: "**/*"
+    rule: "Tool access must be least-privilege and task-scoped."
+    verify: "Allowed tools and forbidden tools are listed in the task brief."
+  - id: R-015
+    level: SHOULD
+    scope: "**/*"
+    rule: "Long-running work should keep a progress artifact with current state, decisions, and next steps."
+    verify: "Implementation notes or progress file exists for multi-session work."
+  - id: R-016
+    level: MUST
+    scope: "**/*"
+    rule: "Agent output must be reviewed as an untrusted patch or recommendation until verified."
+    verify: "Final decision cites review or verification evidence."

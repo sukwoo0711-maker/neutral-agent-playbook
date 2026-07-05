@@ -1,0 +1,41 @@
+# Local/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Build and generated outputs
+build/
+dist/
+coverage/
+*.log
+
+# Local/private material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+private/
+internal/
+exports/
+tmp/
+
+# Agent runtime state
+.codex/
+.claude/
+.cursor/
+.cline/
+agent-state/
+memory/
